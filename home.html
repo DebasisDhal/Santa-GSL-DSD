@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Secret Santa: The Office Survival Challenge</title>
+<meta name="claude:search" content="A funny interactive Christmas Secret Santa experience called the Office Survival Challenge. Five office comedy questions, a certificate, then a dramatic gift box reveal with countdown, confetti and a hidden gift. Midnight navy, green, champagne gold glass design with snow, lights and optional music. Also called a Secret Santa quiz or digital Christmas surprise.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1230">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,600&family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{--navy:#0a1230;--green:#0b3a2c;--gold:#e6c36a;--gold2:#fff0bd;--white:#fbf4e4;--red:#c8283a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse at 50% -10%,#1a2f6b 0%,var(--navy) 45%,#07291f 100%);color:var(--white);font-family:"Nunito",system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#snow{z-index:1}#fx{z-index:90}
+.lights{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:42px;z-index:20;display:flex;justify-content:space-around;pointer-events:none}
+.lights::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:#050a1a}
+.bulb{width:11px;height:17px;margin-top:8px;border-radius:50% 50% 55% 55%;background:currentColor;box-shadow:0 0 12px 3px currentColor;animation:tw 1.9s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.3}}
+.par{position:fixed;inset:0;z-index:2;pointer-events:none;transition:transform .5s ease-out}
+.par span{position:absolute;font-size:clamp(22px,4vw,44px);animation:fl 6s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(230,195,106,.6))}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-16px) rotate(6deg)}}
+#app{position:absolute;inset:0;z-index:10}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 20px 36px;overflow-y:auto;animation:enter .9s cubic-bezier(.2,.8,.2,1) both}
+.scr.out{animation:leave .35s ease-in both}
+@keyframes enter{from{opacity:0;transform:scale(.94) translateY(18px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes leave{to{opacity:0;transform:scale(1.04);filter:blur(6px)}}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0;line-height:1.12}
+h1{font-size:clamp(2.1rem,7vw,4.4rem);font-weight:800;color:var(--gold2);text-shadow:0 0 24px rgba(230,195,106,.65),0 4px 18px rgba(0,0,0,.5);max-width:16ch}
+h2{font-size:clamp(1.6rem,5vw,3rem);font-weight:700;color:var(--gold2);text-shadow:0 0 20px rgba(230,195,106,.5);max-width:20ch}
+p{margin:0}
+.lead{font-size:clamp(1.05rem,2.7vw,1.4rem);line-height:1.5;max-width:34ch;margin:18px 0 30px}
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.04));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(230,195,106,.6);border-radius:22px;box-shadow:0 0 28px rgba(230,195,106,.22),0 22px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.2)}
+.btn{font:800 1.08rem "Nunito",sans-serif;cursor:pointer;border:0;padding:16px 34px;border-radius:999px;color:#2f2003;background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#b8902f);box-shadow:0 0 0 2px #fff3c8,0 10px 28px rgba(230,195,106,.4),0 0 30px rgba(230,195,106,.35);position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s;animation:pl 2.3s ease-in-out infinite}
+.btn::after{content:"";position:absolute;top:0;left:-70%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:sh 3.2s ease-in-out infinite}
+@keyframes sh{0%,55%{left:-70%}100%{left:140%}}
+@keyframes pl{50%{transform:scale(1.04)}}
+.btn:hover,.btn:focus-visible{transform:translateY(-3px) scale(1.07);box-shadow:0 0 0 2px #fff,0 14px 36px rgba(230,195,106,.55),0 0 46px rgba(230,195,106,.6);outline:none}
+.btn.red{color:#fff;background:linear-gradient(180deg,#e5455a,var(--red) 55%,#8f1a28);box-shadow:0 0 0 2px var(--gold),0 10px 28px rgba(200,40,58,.5)}
+.btn.sm{padding:11px 22px;font-size:.95rem;animation:none}
+.btn.ghost{background:none;color:var(--gold);box-shadow:0 0 0 1px var(--gold);margin-top:14px}
+.intro{padding:28px 24px;max-width:540px;text-align:left}
+.intro p{line-height:1.6;margin-bottom:12px;font-size:1.05rem}
+.intro p:last-child{margin:0;font-weight:800;color:var(--gold2)}
+.bar{position:fixed;top:calc(52px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(520px,86vw);z-index:30}
+.bar div{height:9px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.4)}
+.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--gold),var(--gold2));box-shadow:0 0 12px var(--gold);transition:width 1s cubic-bezier(.3,1,.4,1)}
+.bar small{display:block;margin-top:6px;font-weight:800;color:var(--gold);font-size:.85rem}
+.qc{padding:26px 22px;width:min(720px,100%);margin-top:34px}
+.qt{font-weight:800;color:var(--gold);font-size:.95rem;margin-bottom:10px}
+.qc h2{max-width:none;font-size:clamp(1.35rem,4.2vw,2.1rem);margin-bottom:22px}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.ans{grid-template-columns:1fr}}
+.a{display:flex;align-items:center;gap:12px;text-align:left;font:700 1.02rem "Nunito",sans-serif;color:var(--white);cursor:pointer;padding:14px 16px;border-radius:16px;border:1px solid rgba(230,195,106,.4);background:rgba(255,255,255,.06);transition:.25s}
+.a b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2f2003}
+.a:hover,.a:focus-visible{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 0 22px rgba(230,195,106,.45);background:rgba(230,195,106,.12);outline:none}
+.a.sel{border-color:var(--gold2);background:rgba(230,195,106,.28);box-shadow:0 0 28px rgba(230,195,106,.7);transform:scale(1.03)}
+.a.dim{opacity:.4;pointer-events:none}
+.rx{padding:30px 24px;width:min(560px,100%);margin-top:34px}
+.rx .big{font-size:3.4rem;animation:bn .8s ease-out}
+@keyframes bn{0%{transform:scale(0) rotate(-30deg)}60%{transform:scale(1.3) rotate(8deg)}100%{transform:none}}
+.rx h2{margin:10px auto 14px;font-size:clamp(1.4rem,4.6vw,2.2rem)}
+.rx .j{font-style:italic;opacity:.9;line-height:1.5;margin-bottom:24px}
+.rise{position:fixed;bottom:-40px;font-size:2rem;z-index:5;pointer-events:none;animation:rs var(--d) ease-out forwards}
+@keyframes rs{to{transform:translateY(-110vh) rotate(var(--r));opacity:0}}
+.cert{position:relative;width:min(560px,100%);padding:30px 22px;margin:20px 0;background:linear-gradient(150deg,#fff8e1,#f1dfaa);color:#3a2a06;border-radius:10px;box-shadow:0 0 0 4px var(--gold),0 0 0 9px rgba(230,195,106,.35),0 0 50px rgba(230,195,106,.6);animation:cp 1.2s cubic-bezier(.2,1.4,.4,1) .3s both}
+.cert::before{content:"";position:absolute;inset:10px;border:2px solid #b8902f;border-radius:6px;pointer-events:none}
+@keyframes cp{from{transform:scale(.4) rotate(-8deg);opacity:0}}
+.cert h3{font-size:clamp(1.3rem,4.4vw,2rem);font-weight:800;margin:6px 0 10px}
+.cert .seal{font-size:2.6rem;animation:sp 4s linear infinite}
+@keyframes sp{50%{transform:scale(1.15) rotate(10deg)}}
+.cert p{font-style:italic;font-family:"Playfair Display",Georgia,serif}
+.tease{font-weight:800;font-size:clamp(1rem,3vw,1.3rem);color:var(--gold2);margin:12px 0 22px;max-width:26ch}
+/* gift */
+.spot{position:fixed;left:50%;top:0;width:min(560px,130vw);height:100%;transform:translateX(-50%);background:linear-gradient(180deg,rgba(255,240,189,.22),rgba(255,240,189,0) 78%);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);pointer-events:none;z-index:3}
+.stage{position:relative;width:260px;height:260px;display:flex;align-items:flex-end;justify-content:center;z-index:66;margin-bottom:10px}
+.float{animation:flo 4s ease-in-out infinite}
+@keyframes flo{50%{transform:translateY(-14px)}}
+.box{position:relative;width:200px;height:200px}
+.body{position:absolute;bottom:0;left:0;width:200px;height:130px;border-radius:6px 6px 12px 12px;background:linear-gradient(90deg,#8f1a28,var(--red) 40%,#a01f30);box-shadow:0 0 34px rgba(230,195,106,.65),inset 0 0 0 2px rgba(230,195,106,.7)}
+.lid{position:absolute;bottom:130px;left:-12px;width:224px;height:52px;border-radius:8px;background:linear-gradient(180deg,#e5455a,var(--red));box-shadow:0 0 30px rgba(230,195,106,.65),inset 0 0 0 2px rgba(230,195,106,.8);transition:transform 1.3s cubic-bezier(.3,1.4,.5,1),opacity 1.3s}
+.rv,.lv{position:absolute;top:0;bottom:0;left:50%;width:34px;margin-left:-17px;background:linear-gradient(90deg,#b8902f,var(--gold2),#b8902f);transition:transform 1s ease-in,opacity 1s}
+.rh{position:absolute;left:0;right:0;top:46px;height:30px;background:linear-gradient(180deg,#b8902f,var(--gold2),#b8902f);transition:transform 1s ease-in,opacity 1s}
+.bowx{position:absolute;left:50%;bottom:calc(130px + 40px);width:90px;height:60px;margin-left:-45px;transition:transform 1.1s ease-in,opacity 1.1s;z-index:2}
+.bowx::before,.bowx::after{content:"";position:absolute;top:6px;width:44px;height:44px;border:9px solid var(--gold);border-radius:50% 50% 50% 8%;box-shadow:0 0 14px rgba(230,195,106,.8)}
+.bowx::before{left:0;transform:rotate(-12deg)}.bowx::after{right:0;transform:scaleX(-1) rotate(-12deg)}
+.bowx i{position:absolute;left:50%;top:22px;width:22px;height:22px;margin-left:-11px;border-radius:6px;background:var(--gold2);z-index:1}
+.loose .rv,.loose .rh{transform:scale(.2) translateY(30px);opacity:0}
+.loose .bowx{transform:translateY(-80px) rotate(40deg) scale(.6);opacity:0}
+.opened .lid{transform:translateY(-110px) rotate(-16deg) translateX(-30px);opacity:.9}
+.beam{position:absolute;left:50%;bottom:120px;width:200px;height:300px;margin-left:-100px;background:linear-gradient(0deg,rgba(255,240,170,.95),rgba(255,240,170,0));clip-path:polygon(25% 100%,75% 100%,100% 0,0 0);opacity:0;transition:opacity 1s;pointer-events:none}
+.opened .beam{opacity:1;animation:bm 1.4s ease-in-out infinite}
+@keyframes bm{50%{opacity:.6}}
+.gp{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--gold2);box-shadow:0 0 10px 3px var(--gold);left:var(--x);bottom:30%;opacity:0;animation:gu var(--d) linear infinite;animation-delay:var(--l)}
+@keyframes gu{20%{opacity:1}to{opacity:0;transform:translateY(-220px)}}
+.dim{position:fixed;inset:0;background:rgba(2,5,16,.82);opacity:0;pointer-events:none;transition:opacity .9s;z-index:60}
+.dim.on{opacity:1}
+.count{position:fixed;inset:0;display:grid;place-items:center;z-index:70;pointer-events:none;font:800 clamp(7rem,30vw,16rem) "Playfair Display",serif;color:var(--gold2);text-shadow:0 0 50px var(--gold)}
+.count span{animation:cn .9s ease-out both}
+@keyframes cn{from{transform:scale(2.4);opacity:0}30%{opacity:1}to{transform:scale(.8);opacity:0}}
+.gc{padding:30px 24px;width:min(420px,100%);animation:cp 1s cubic-bezier(.2,1.4,.4,1) both;background:linear-gradient(150deg,rgba(255,248,225,.97),rgba(241,223,170,.97));color:#3a2a06;border-radius:24px;box-shadow:0 0 0 3px var(--gold),0 0 60px rgba(255,220,120,.85)}
+.gc .l{font-weight:800;color:#8f1a28}
+.gc .m{font:800 clamp(4.4rem,20vw,6.6rem)/1 "Playfair Display",serif;margin:8px 0;background:linear-gradient(180deg,#f6d46a,#c8921a 60%,#8a5d07);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(230,195,106,.9))}
+.gc .q{font:italic 600 1.25rem "Playfair Display",serif;margin-bottom:18px}
+.cp{border:2px dashed var(--red);border-radius:14px;padding:12px;background:rgba(200,40,58,.07)}
+.cp small{font-weight:800;color:#8f1a28}.cp b{display:block;font-size:1.9rem;letter-spacing:.14em;margin:2px 0 10px;user-select:all}
+.note{padding:30px 22px;width:min(600px,100%);margin:14px 0}
+.note p{line-height:1.65;font-size:1.08rem;margin-bottom:14px}
+.note .sig{font:italic 600 1.2rem "Playfair Display",serif;color:var(--gold2)}
+#snd{position:fixed;right:max(14px,env(safe-area-inset-right,0px));top:calc(52px + env(safe-area-inset-top,0px));z-index:80;padding:9px 14px;border-radius:999px;border:1px solid var(--gold);background:rgba(10,18,48,.7);color:var(--gold2);font:800 .85rem "Nunito",sans-serif;cursor:pointer;backdrop-filter:blur(8px)}
+.toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--gold);color:#2f2003;font-weight:800;padding:12px 22px;border-radius:999px;opacity:0;transition:.4s;z-index:95;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.bulb,.par span,.btn,.btn::after,.float,.cert .seal{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas><canvas id="fx"></canvas>
+<div class="lights" id="lights" aria-hidden="true"></div>
+<div class="par" id="par" aria-hidden="true"><span style="left:6%;top:18%">⭐</span><span style="right:8%;top:22%;animation-delay:-2s">🔔</span><span style="left:12%;top:64%;animation-delay:-1s">✨</span><span style="right:12%;top:70%;animation-delay:-3s">🎄</span><span style="left:46%;top:10%;animation-delay:-4s">❄️</span></div>
+<button id="snd" aria-pressed="false">🔇 Music off</button>
+<main id="app"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+/* ===== Configurable gift (shown only at the reveal) ===== */
+var CONFIG={gift:{label:"🎁 YOUR CHRISTMAS GIFT",amount:"₹100",line:"Because every little surprise deserves a big smile!",coupon:"OFFICE100"}};
+
+var QUESTIONS=[
+{t:"MONDAY MORNING DISASTER",q:"You arrive at the office on Monday morning. What’s your first thought?",a:["Where is my coffee? ☕","Can I go back home? 😂","Who invented Mondays?","Just pretend to be busy!"],r:"Monday has officially entered the chat! 😂",j:"Fun fact: the coffee machine has heard more confessions than HR.",e:["☕","😴","📅","💼"]},
+{t:"THE ONE-MINUTE PROMISE",q:"Your colleague says, ‘I’ll finish this in one minute.’ What does that actually mean?",a:["Exactly 60 seconds.","15 minutes.","Tomorrow morning.","Nobody knows. It’s confidential!"],r:"One minute in office time is a different time zone! 🤣",j:"Scientists still can’t measure an office minute. The clock keeps filing for an extension.",e:["⏰","🕰️","🌍","🤫"]},
+{t:"THE LUNCH BREAK MISSION",q:"It’s lunchtime. What is your priority?",a:["Food comes first! 🍕","Finish one more task.","Find the best food available.","Convince everyone to go outside."],r:"Professional employee, unofficial food inspector! 😂",j:"The office fridge: where lunches go to be admired by strangers.",e:["🍕","🍔","🍜","🥗"]},
+{t:"THE QUICK CALL TRAP",q:"Your manager says, ‘Let’s have a quick call.’ What are you thinking?",a:["Two minutes and done!","There goes my entire afternoon.","Should I bring snacks?","Let me mentally prepare first!"],r:"Quick call? Famous last words! 😂",j:"A quick call is just a meeting wearing a disguise.",e:["📞","🫠","🍿","🧘"]},
+{t:"THE SECRET SANTA INVESTIGATION",q:"You receive a mysterious Christmas gift. What’s your first reaction?",a:["Who is my Secret Santa?","Can I open it right now?","Let me guess who sent it.","Gift first, investigation later!"],r:"Detective mode activated! But the secret remains safe! 🎅",j:"Nine out of ten detectives solve cases faster after cake.",e:["🕵️","🎁","🔍","🎅"]}];
+
+var S={i:0,answers:[]},$=function(s){return document.querySelector(s)},sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+var app=$("#app"),CL=["#e6c36a","#fff0bd","#c8283a","#2fa77a","#fbf4e4","#7da2ff"];
+
+/* lights */
+var lc=["#ff4d5a","#ffd34d","#4dffa6","#6bc7ff","#ff9a3c"],LG=$("#lights");
+for(var i=0;i<22;i++){var b=document.createElement("i");b.className="bulb";b.style.color=lc[i%5];b.style.animationDelay=(i%6*.3)+"s";LG.appendChild(b)}
+/* parallax */
+addEventListener("pointermove",function(e){$("#par").style.transform="translate("+((e.clientX/innerWidth-.5)*-18)+"px,"+((e.clientY/innerHeight-.5)*-14)+"px)"});
+
+/* canvases */
+var sn=$("#snow"),fx=$("#fx"),sc=sn.getContext("2d"),fc=fx.getContext("2d"),W,H,dpr=Math.min(devicePixelRatio||1,2);
+function size(){W=innerWidth;H=innerHeight;[sn,fx].forEach(function(c){c.width=W*dpr;c.height=H*dpr});sc.setTransform(dpr,0,0,dpr,0,0);fc.setTransform(dpr,0,0,dpr,0,0)}
+size();addEventListener("resize",size);
+var fl=[];for(var k=0;k<(innerWidth<600?55:100);k++)fl.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+.8,s:Math.random()+.4,p:Math.random()*6});
+(function snow(){sc.clearRect(0,0,W,H);sc.fillStyle="rgba(255,255,255,.85)";fl.forEach(function(f){f.y+=f.s;f.p+=.012;f.x+=Math.sin(f.p)*.5;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}sc.beginPath();sc.arc(f.x,f.y,f.r,0,6.283);sc.fill()});requestAnimationFrame(snow)})();
+var P=[],run=false;
+function conf(x,y,n,sp){for(var i=0;i<n;i++){var a=Math.random()*6.283,v=Math.random()*(sp||9)+3;P.push({c:1,x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6,w:Math.random()*8+5,h:Math.random()*5+3,r:Math.random()*6,vr:Math.random()*.4-.2,col:CL[i%CL.length],l:1,g:.22,d:.985})}go()}
+function fire(x,y){var col=CL[Math.floor(Math.random()*CL.length)];for(var i=0;i<44;i++){var a=i/44*6.283,v=Math.random()*3+3.5;P.push({c:0,x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,col:col,l:1,g:.05,d:.965})}go()}
+function go(){if(!run){run=true;requestAnimationFrame(lp)}}
+function lp(){fc.clearRect(0,0,W,H);P=P.filter(function(p){p.vx*=p.d;p.vy=p.vy*p.d+p.g;p.x+=p.vx;p.y+=p.vy;p.l-=p.c?.0065:.014;if(p.l<=0||p.y>H+30)return false;fc.globalAlpha=p.l;fc.fillStyle=p.col;
+if(p.c){p.r+=p.vr;fc.save();fc.translate(p.x,p.y);fc.rotate(p.r);fc.fillRect(-p.w/2,-p.h/2,p.w,p.h);fc.restore()}else{fc.shadowColor=p.col;fc.shadowBlur=10;fc.beginPath();fc.arc(p.x,p.y,2.2,0,6.283);fc.fill();fc.shadowBlur=0}return true});fc.globalAlpha=1;if(P.length)requestAnimationFrame(lp);else run=false}
+function party(){conf(W*.5,H*.55,150,12);conf(W*.12,H*.7,50,10);conf(W*.88,H*.7,50,10);[0,350,750,1200].forEach(function(d){setTimeout(function(){fire(W*(.2+Math.random()*.6),H*(.2+Math.random()*.3))},d)})}
+
+/* ===== Sound (Web Audio, created only after a click) ===== */
+var ctx,master,mg,mOn=false,mt;
+function audio(){if(!ctx){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;ctx=new AC();master=ctx.createGain();master.connect(ctx.destination)}if(ctx.state==="suspended")ctx.resume();return true}
+function tone(f,d,ty,v,t,dest,f2){if(!ctx||!mOn)return;t=t||ctx.currentTime;var o=ctx.createOscillator(),g=ctx.createGain();o.type=ty||"sine";o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v||.1,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(dest||master);o.start(t);o.stop(t+d+.02)}
+var sfx={click:function(){tone(880,.1,"triangle",.12);tone(1320,.12,"sine",.08,ctx&&ctx.currentTime+.05)},
+boing:function(i){tone(180+i*40,.35,"sine",.18,0,0,520+i*60)},
+beep:function(){tone(660,.25,"square",.08)},go:function(){tone(990,.5,"square",.1)},
+open:function(){[523,659,784,1047,1319].forEach(function(f,i){tone(f,.5,"triangle",.12,ctx.currentTime+i*.09)})},
+win:function(){[523,523,523,784,659,784,1047].forEach(function(f,i){tone(f,.28,"triangle",.14,ctx.currentTime+i*.14)})}};
+function snd(n,a){if(mOn&&ctx)sfx[n](a)}
+var MEL=[[659,1],[659,1],[659,2],[659,1],[659,1],[659,2],[659,1],[784,1],[523,1.5],[587,.5],[659,4],[698,1],[698,1],[698,1.5],[698,.5],[698,1],[659,1],[659,1],[659,.5],[659,.5],[659,1],[587,1],[587,1],[659,1],[587,2],[784,2]];
+function music(){if(!mOn)return;var t=ctx.currentTime+.05,u=.3;MEL.forEach(function(n){tone(n[0],n[1]*u*.9,"triangle",.05,t,mg);t+=n[1]*u});mt=setTimeout(music,(t-ctx.currentTime)*1000+900)}
+function setSound(on){if(on&&!audio())return;mOn=on;var bt=$("#snd");bt.textContent=on?"🔊 Music on":"🔇 Music off";bt.setAttribute("aria-pressed",on);clearTimeout(mt);if(mg){try{mg.disconnect()}catch(e){}mg=null}
+if(on){mg=ctx.createGain();mg.connect(master);music()}}
+$("#snd").onclick=function(){setSound(!mOn)};
+
+/* ===== Helpers ===== */
+var tt;function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},2800)}
+function show(html,after){var cur=app.firstElementChild;var put=function(){app.innerHTML=html;if(after)after()};if(cur){cur.classList.add("out");setTimeout(put,330)}else put()}
+function bar(p,n){return '<div class="bar"><div><i style="width:'+p*100+'%"></i></div><small>'+(n?'Question '+n+' of 5':'')+'</small></div>'}
+function riseEmojis(list){for(var i=0;i<14;i++){var s=document.createElement("span");s.className="rise";s.textContent=list[i%list.length];s.style.left=(Math.random()*92)+"%";s.style.setProperty("--d",(2.2+Math.random()*2)+"s");s.style.setProperty("--r",(Math.random()*80-40)+"deg");s.style.animationDelay=(Math.random()*.7)+"s";document.body.appendChild(s);setTimeout(function(el){el.remove()},5200,s)}}
+
+/* ===== Screens ===== */
+function WelcomeScreen(){return '<section class="scr"><h1>🎅 A SPECIAL MISSION FOR YOU!</h1><p class="lead" style="margin-bottom:10px">Someone has secretly planned something for you...</p><p class="lead" style="margin-top:0;opacity:.85">Before you receive your surprise, you must complete one very important challenge.</p><button class="btn" data-a="start" style="font-size:1.25rem;padding:20px 40px">LET’S START THE FUN 😂</button></section>'}
+function IntroductionScreen(){return '<section class="scr"><h2 style="margin-bottom:22px">WELCOME TO THE OFFICE SURVIVAL CHALLENGE!</h2><div class="glass intro"><p>Dear Colleague,</p><p>Your office survival skills are about to be tested.</p><p>Five mysterious questions stand between you and your Christmas surprise.</p><p>Don’t worry. There is no performance review, no manager approval and absolutely no Excel sheet involved.</p><p>Are you ready?</p></div><br><button class="btn" data-a="begin">START MY CHALLENGE</button></section>'}
+function QuestionScreen(){var q=QUESTIONS[S.i];return '<section class="scr">'+bar(S.i/5,S.i+1)+'<div class="glass qc"><div class="qt">QUESTION '+(S.i+1)+': '+q.t+'</div><h2>'+q.q+'</h2><div class="ans">'+q.a.map(function(a,n){return '<button class="a" data-a="ans" data-n="'+n+'"><b>'+"ABCD"[n]+'</b><span>'+a+'</span></button>'}).join("")+'</div></div></section>'}
+function ReactionScreen(n){var q=QUESTIONS[S.i],last=S.i===4;return '<section class="scr">'+bar(S.i/5,S.i+1)+'<div class="glass rx"><div class="big">'+q.e[n]+'</div><h2>'+q.r+'</h2><p class="j">“'+q.j+'”</p><button class="btn sm" data-a="next" style="animation:none">'+(last?"Finish the challenge 🎉":"Next question ➜")+'</button></div></section>'}
+function CompletionScreen(){return '<section class="scr"><h1 style="font-size:clamp(2rem,7vw,3.8rem)">CONGRATULATIONS! 🎉</h1><p class="lead" style="margin:12px 0 4px">You have successfully survived the Office Survival Challenge!</p><div class="cert"><div class="seal">🏅</div><h3>OFFICIALLY CERTIFIED AS AN OFFICE SURVIVOR</h3><p>Approved by the Department of Christmas Happiness.</p></div><p class="tease">BUT WAIT... YOUR REAL SURPRISE IS STILL HIDDEN!</p><button class="btn red" data-a="unlock">UNLOCK MY SURPRISE 🎁</button></section>'}
+function GiftRevealScreen(){var sp="";for(var i=0;i<16;i++)sp+='<span class="gp" style="--x:'+(15+Math.random()*70)+'%;--d:'+(2+Math.random()*2)+'s;--l:-'+(Math.random()*3)+'s"></span>';
+return '<section class="scr"><div class="spot"></div><div class="dim" id="dim"></div><h2 style="margin-bottom:6px;z-index:5;position:relative">YOUR SECRET SANTA HAS ARRIVED!</h2><p class="lead" style="margin:8px 0 12px;z-index:5;position:relative">Someone has secretly prepared something special for you.</p><div class="stage" id="stage"><div class="beam"></div><div class="float"><div class="box" id="box"><div class="body"><div class="rv" style="height:100%"></div><div class="rh"></div></div><div class="lid"><div class="lv"></div></div><div class="bowx"><i></i></div></div></div>'+sp+'</div><div id="gx" style="z-index:67;position:relative"><p class="lead" style="margin:6px 0 20px">Are you ready to discover your surprise?</p><button class="btn red" data-a="open">OPEN MY GIFT ❤️</button></div></section>'}
+function FinalSurpriseScreen(){return '<section class="scr"><h1 style="font-size:clamp(2rem,7vw,3.8rem)">🎅 SURPRISEEEEE!!! ❤️</h1><div class="glass note" style="margin-top:18px"><p style="font-weight:800;color:var(--gold2);font-size:1.25rem">You finally found your Secret Santa!</p><p>This little surprise is a small way of bringing a big smile to your face.</p><p>No office work, no deadlines, no meetings...</p><p>Just a little happiness from a colleague who wanted to make your Christmas special.</p><p>Keep smiling, keep laughing and stay awesome!</p><p class="sig" style="margin:18px 0 6px;font-size:1.6rem">MERRY CHRISTMAS! 🎄❤️</p><p class="sig">With lots of love,<br>YOUR SECRET SANTA 🤫</p></div><div><button class="btn sm" data-a="boom" style="animation:none">Celebrate 🎊</button> <button class="btn sm ghost" data-a="restart">↺ Play again</button></div></section>'}
+
+/* ===== Flow ===== */
+var locked=false;
+function giftCard(){var g=CONFIG.gift;return '<div class="gc"><div class="l">'+g.label+'</div><div class="m">'+g.amount+'</div><div class="q">“'+g.line+'”</div>'+(g.coupon?'<div class="cp"><small>COUPON CODE:</small><b>'+g.coupon+'</b><button class="btn sm" data-a="copy" style="color:#2f2003">Copy Coupon 📋</button></div>':'')+'<button class="btn red sm" data-a="note" style="margin-top:16px;animation:none">Read my note 💌</button></div>'}
+async function openGift(){if(S.answers.length<5||locked)return;locked=true;var dim=$("#dim"),box=$("#box"),stage=$("#stage");$("#gx").innerHTML="";dim.classList.add("on");await sleep(700);
+for(var n=3;n>0;n--){var c=document.createElement("div");c.className="count";c.innerHTML="<span>"+n+"</span>";document.body.appendChild(c);snd("beep");await sleep(950);c.remove()}
+snd("go");stage.classList.add("loose");await sleep(1000);stage.classList.add("opened");box.parentNode.parentNode.classList.add("opened");snd("open");party();await sleep(1700);
+$("#gx").innerHTML=giftCard();$("#gx").firstChild.style.marginTop="6px";stage.style.display="none";dim.classList.add("on");$("#gx").style.zIndex=67;locked=false}
+async function copy(){var c=CONFIG.gift.coupon,ok=false;try{await navigator.clipboard.writeText(c);ok=true}catch(e){var t=document.createElement("textarea");t.value=c;t.style.cssText="position:fixed;opacity:0";document.body.appendChild(t);t.select();try{ok=document.execCommand("copy")}catch(e2){}t.remove()}
+toast(ok?"Coupon copied successfully! 🎉":"Couldn’t copy automatically. Please select the code and copy it.");if(ok)conf(W*.5,H*.6,50,8)}
+
+app.addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(!b)return;var a=b.dataset.a;
+if(a==="start"){if(!mOn)setSound(true);else audio();snd("click");show(IntroductionScreen());conf(W*.5,H*.6,50,9)}
+else if(a==="begin"){snd("click");S.i=0;S.answers=[];show(QuestionScreen())}
+else if(a==="ans"){if(locked)return;locked=true;var n=+b.dataset.n;S.answers[S.i]=n;b.classList.add("sel");document.querySelectorAll(".a").forEach(function(x){if(x!==b)x.classList.add("dim")});snd("boing",n);
+setTimeout(function(){show(ReactionScreen(n),function(){locked=false;riseEmojis(QUESTIONS[S.i].e.concat(["😂","🎄","⭐"]));var f=$(".bar i");f.style.width=(S.i/5*100)+"%";setTimeout(function(){f.style.width=((S.i+1)/5*100)+"%"},60)})},650)}
+else if(a==="next"){snd("click");if(S.i<4){S.i++;show(QuestionScreen())}else{show(CompletionScreen(),function(){snd("win");party()})}}
+else if(a==="unlock"){if(S.answers.length<5)return;snd("click");show(GiftRevealScreen())}
+else if(a==="open")openGift();
+else if(a==="copy")copy();
+else if(a==="note"){snd("click");show(FinalSurpriseScreen(),function(){conf(W*.5,H*.4,90,10)})}
+else if(a==="boom"){snd("win");party()}
+else if(a==="restart"){snd("click");S={i:0,answers:[]};locked=false;show(WelcomeScreen())}});
+
+show(WelcomeScreen());
+})();
+</script>
+</body>
+</html>
