@@ -193,7 +193,7 @@ function FinalSurpriseScreen(){return '<section class="scr"><h1 style="font-size
 
 /* ===== Flow ===== */
 var locked=false;
-function giftCard(){var g=CONFIG.gift;return '<div class="gc"><div class="l">'+g.label+'</div><div class="m">'+g.amount+'</div><div class="q">“'+g.line+'”</div>'+(g.coupon?'<div class="cp"><small>COUPON CODE:</small><b>'+g.coupon+'</b><button class="btn sm" data-a="copy" style="color:#2f2003">Copy Coupon 📋</button></div>':'')+'<button class="btn red sm" data-a="note" style="margin-top:16px;animation:none">Read my note 💌</button></div>'}
+function giftCard(){var g=CONFIG.gift;return '<div class="gc"><div class="l">'+g.label+'</div><div class="m">'+g.amount+'</div><div class="q">“'+g.line+'”</div>'+(g.coupon?'<div class="cp"><small>AMAZON COUPON CODE:</small><b>'+g.coupon+'</b><button class="btn sm" data-a="copy" style="color:#2f2003">Copy Coupon 📋</button></div>':'')+'<button class="btn red sm" data-a="note" style="margin-top:16px;animation:none">Read my note 💌</button></div>'}
 async function openGift(){if(S.answers.length<5||locked)return;locked=true;var dim=$("#dim"),box=$("#box"),stage=$("#stage");$("#gx").innerHTML="";dim.classList.add("on");await sleep(700);
 for(var n=3;n>0;n--){var c=document.createElement("div");c.className="count";c.innerHTML="<span>"+n+"</span>";document.body.appendChild(c);snd("beep");await sleep(950);c.remove()}
 snd("go");stage.classList.add("loose");await sleep(1000);stage.classList.add("opened");box.parentNode.parentNode.classList.add("opened");snd("open");party();await sleep(1700);
